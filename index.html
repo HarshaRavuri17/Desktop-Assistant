@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alfred</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- 🔹 Your Custom App Icon -->
+  <link rel="icon" type="image/x-icon" href="assets/img/monn.ico" />
+
+  <!-- SiriWave CDN -->
+  <script src="https://unpkg.com/siriwave/dist/siriwave.umd.min.js"></script>
+</head>
+<body>
+
+  <div class="hud-container">
+    <!-- HUD Circles -->
+    <div class="circle-dotted"></div>
+    <div class="circle-broken"></div>
+    <div class="circle"></div>
+    <div class="circle-inner"></div>
+    <div class="circle-face"></div>
+    <!-- Circular Robot Face -->
+    <img src="https://img.freepik.com/premium-photo/white-human-head-face-humanoid-futuristic-robot-cyberpunks-intelligent-technology-from-front-view_962751-7155.jpg" 
+         alt="Robot Face" />
+  </div>
+
+  <!-- ASK ME ANYTHING BOX -->
+  <div class="ask-box">
+    <div class="ask-text">AT YOUR SERVICE GENERAL</div>
+    <input type="text" id="userInput" placeholder="Type your question..." />
+    <button id="voiceBtn">🎙️ Voice</button>
+    <input type="file" accept="image/*" id="fileInput" />
+    <button id="settingsBtn" data-bs-toggle="modal" data-bs-target="#settingsModal">⚙️ Settings</button>
+
+    <!-- 🔹 Mic status -->
+    <div id="mic-status" class="mt-2" style="color: cyan; font-size: 14px;">
+      Mic idle
+    </div>
+  </div>
+
+  <!-- ====== LIVE BUSINESS DASHBOARD ====== -->
+  <div id="dashboard-container" style="display:flex;gap:12px;justify-content:space-between;margin:18px auto;width:90%;max-width:900px;">
+    <div id="market-box" style="flex:1;background:#0b0b0b;border:1px solid cyan;border-radius:8px;padding:10px;color:#0ff;min-width:240px;box-shadow:0 6px 18px rgba(0,255,255,0.02);"></div>
+    <div id="news-box" style="flex:1;background:#0b0b0b;border:1px solid cyan;border-radius:8px;padding:10px;color:#ddd;min-width:240px;max-height:220px;overflow-y:auto;box-shadow:0 6px 18px rgba(0,255,255,0.02);"></div>
+  </div>
+
+  <!-- 🔹 Chat Window -->
+  <div id="chat-box" 
+       style="margin:20px auto; padding:10px; background:#0a0a0a; max-height:300px;
+              overflow-y:auto; border:1px solid cyan; border-radius:8px;
+              font-family:'Courier New', monospace; color:#0f0; width:90%; max-width:900px;">
+    <!-- Messages will appear here -->
+  </div>
+
+  <!-- SiriWave Overlay (Hidden by default) -->
+  <div id="siriwave-overlay" 
+       style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+              background: rgba(0, 0, 0, 0.9); z-index: 9999; justify-content: center; align-items: center;">
+    <div id="siri-container" style="width: 640px; height: 200px; margin: auto;"></div>
+  
+    <p>
+      यदा यदा हि धर्मस्य ग्लानिर्भवति भारत ।<br>
+      अभ्युत्थानम् अधर्मस्य तदाऽआत्मानं सृजाम्यहम् ॥४.७॥<br>
+      परित्राणाय साधूनां विनाशाय च दुष्कृताम् ।<br>
+      धर्मसंस्थापनार्थाय सम्भवामि युगे युगे ॥४.८॥
+    </p>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal fade" id="settingsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-dark text-cyan">
+        <div class="modal-header border-0">
+          <h5 class="modal-title text-cyan">⚙️ Settings</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="mb-3">
+              <label class="form-label">Assistant Name</label>
+              <input type="text" class="form-control" id="assistantName" placeholder="Alfred" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Theme</label>
+              <select class="form-select" id="themeSelect">
+                <option value="dark" selected>Dark (default)</option>
+                <option value="light">Light</option>
+              </select>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" id="voiceToggle" checked />
+              <label class="form-check-label">Enable Voice</label>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-outline-cyan" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-cyan" id="saveSettings">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔑 PIN Modal -->
+  <div class="modal fade" id="pinModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-dark text-cyan">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">🔑 Enter PIN</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <input type="password" id="pinInput" maxlength="4" class="form-control text-center" placeholder="4-digit PIN" />
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-cyan" id="submitPinBtn">Submit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/eel.js"></script>
+  <script src="main.js"></script>
+  <script src="control.js"></script>
+ 
+</body>
+</html>

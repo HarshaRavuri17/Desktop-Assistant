@@ -1,0 +1,175 @@
+body {
+  background-color: black;
+  color: cyan;
+  font-family: 'Orbitron', sans-serif;
+  text-align: center
+}
+
+.hud-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80vh;
+}
+
+/* Circular clipped image */
+.hud-container img {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  object-fit: cover;
+  z-index: 3;
+  position: relative;
+  border: 3px solid rgba(0, 200, 255, 0.6);
+  box-shadow: 0 0 25px rgba(0, 200, 255, 0.8);
+}
+
+/* Outer main circle */
+.circle {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border: 4px dashed rgba(0, 200, 255, 0.8);
+  border-radius: 50%;
+  animation: rotate 18s linear infinite;
+}
+
+/* Middle circle */
+.circle-inner {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border: 3px dashed rgba(0, 200, 255, 0.6);
+  border-radius: 50%;
+  animation: rotate-rev 15s linear infinite;
+}
+
+/* Circle close to face */
+.circle-face {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 2px dashed rgba(0, 200, 255, 0.4);
+  border-radius: 50%;
+  animation: rotate 20s linear infinite;
+}
+
+/* Broken segmented circle */
+.circle-broken {
+  position: absolute;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  border: 6px solid transparent;
+  border-top: 6px solid rgba(0, 200, 255, 0.9);
+  border-right: 6px solid rgba(0, 200, 255, 0.9);
+  animation: rotate-rev 12s linear infinite;
+  box-shadow: 0 0 20px rgba(0, 200, 255, 0.7);
+}
+
+/* Reverse dotted circle */
+.circle-dotted {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border: 3px dotted rgba(0, 200, 255, 0.6);
+  border-radius: 50%;
+  animation: rotate-rev 25s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rotate-rev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+/* ASK ME ANYTHING Box */
+.ask-box {
+  margin-top: -40px;
+  background: rgba(0, 200, 255, 0.1);
+  border: 2px solid rgba(0, 200, 255, 0.6);
+  border-radius: 15px;
+  padding: 20px;
+  width: 60%;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 0 15px rgba(0, 200, 255, 0.6);
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 10px cyan; }
+  to { box-shadow: 0 0 25px cyan; }
+}
+
+.ask-text {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  letter-spacing: 3px;
+  color: cyan;
+  animation: flicker 1.5s infinite alternate;
+}
+
+@keyframes flicker {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+.ask-box input[type="text"] {
+  width: 50%;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  margin-right: 10px;
+}
+
+.ask-box button,
+.ask-box input[type="file"] {
+  background: rgba(0, 200, 255, 0.2);
+  border: 1px solid cyan;
+  color: cyan;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.ask-box button:hover,
+.ask-box input[type="file"]:hover {
+  background: cyan;
+  color: black;
+}
+
+/* Modal custom colors */
+.modal-content {
+  background: rgba(0, 0, 0, 0.9);
+  border: 1px solid cyan;
+  color: cyan;
+}
+
+.btn-cyan {
+  background: cyan;
+  color: black;
+}
+
+.btn-cyan:hover {
+  background: #00ffffcc;
+  color: black;
+}
+
+.btn-outline-cyan {
+  border: 1px solid cyan;
+  color: cyan;
+}
+
+.btn-outline-cyan:hover {
+  background: cyan;
+  color: black;
+}
